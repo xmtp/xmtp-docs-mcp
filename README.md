@@ -6,11 +6,13 @@ This project is intended as an **internal beta**. It provides structured, querya
 
 ## Quickstart for Claude Code
 
-1. Add the MCP server to Claude Code using `npx`:
+1. Add the MCP server to Claude Code in your current project using `npx`:
 
    ```bash
    claude mcp add --transport stdio xmtp-docs -- npx -y github:xmtp/xmtp-docs-mcp
    ```
+
+Tip: You can apply it to all your projects by adding the `--scope user` flag.
 
 2. Start Claude Code:
 
