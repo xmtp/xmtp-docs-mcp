@@ -81,6 +81,34 @@ You should see the `xmtp-docs` server and its [tool endpoints](#tool-endpoints) 
    }
    ```
 
+## Quickstart for Codex
+
+1. Add the MCP server using the Codex CLI:
+
+   ```bash
+   codex mcp add xmtp-docs -- npx -y github:xmtp/xmtp-docs-mcp
+   ```
+
+2. Alternatively, edit `~/.codex/config.toml` and add:
+
+   ```toml
+   [mcp_servers.xmtp-docs]
+   command = "npx"
+   args = ["-y", "github:xmtp/xmtp-docs-mcp"]
+   ```
+
+> [!TIP]
+> The config key must be `mcp_servers` (underscore, not hyphen), or Codex will silently ignore it.
+
+> [!TIP]
+> To scope the server to a single trusted project, use `.codex/config.toml` at the project root instead of the global `~/.codex/config.toml`.
+
+3. Confirm the server is registered:
+
+   ```bash
+   codex mcp list
+   ```
+
 ## Docs source
 
 The server loads the full XMTP LLM docs bundle covering how to build chat apps and agents: https://docs.xmtp.org/llms/llms-full.txt
