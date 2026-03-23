@@ -81,6 +81,39 @@ You should see the `xmtp-docs` server and its [tool endpoints](#tool-endpoints) 
    }
    ```
 
+## Quickstart for Gemini CLI
+
+1. Add the MCP server globally using the Gemini CLI:
+
+   ```bash
+   gemini mcp add --scope user xmtp-docs npx -y github:xmtp/xmtp-docs-mcp
+   ```
+
+> [!TIP]
+> `--scope user` adds the server globally to `~/.gemini/settings.json`, making it available in all projects. Without it, the default scope is project, so the server is added only for the current directory.
+
+2. Alternatively, edit `~/.gemini/settings.json` and add:
+
+   ```json
+   {
+     "mcpServers": {
+       "xmtp-docs": {
+         "command": "npx",
+         "args": ["-y", "github:xmtp/xmtp-docs-mcp"]
+       }
+     }
+   }
+   ```
+
+> [!TIP]
+> For project-scoped config, use `.gemini/settings.json` at the project root instead of `~/.gemini/settings.json`.
+
+3. Confirm the server is registered:
+
+   ```bash
+   gemini mcp list
+   ```
+
 ## Docs source
 
 The server loads the full XMTP LLM docs bundle covering how to build chat apps and agents: https://docs.xmtp.org/llms/llms-full.txt
