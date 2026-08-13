@@ -58,6 +58,7 @@ function chunkMarkdownish(text: string): Chunk[] {
   let currentTitle = "Intro"; // Default title for content before first heading
   let currentLines: string[] = []; // Accumulates lines for current chunk
   let idx = 0; // Counter for generating unique IDs
+  let inFence = false; // Whether we're inside a fenced code block (``` or ~~~)
 
   // Helper function: saves the current accumulated lines as a chunk
   const flush = () => {
@@ -70,8 +71,17 @@ function chunkMarkdownish(text: string): Chunk[] {
 
   // Process each line of the document
   for (const line of lines) {
+    // Toggle fenced code block state on ``` or ~~~ fences, so that comment
+    // lines starting with "#" (e.g. "# Install the SDK" inside a bash example)
+    // are not mistaken for markdown headings.
+    if (/^\s*(```|~~~)/.test(line)) {
+      inFence = !inFence;
+      currentLines.push(line);
+      continue;
+    }
+
     // Check if this line is a markdown heading (e.g., "## My Section")
-    const headingMatch = line.match(/^(#{1,6})\s+(.+)\s*$/);
+    const headingMatch = inFence ? null : line.match(/^(#{1,6})\s+(.+)\s*$/);
     if (headingMatch) {
       flush(); // Save previous chunk before starting new one
       currentTitle = headingMatch[2]; // Extract the heading text
